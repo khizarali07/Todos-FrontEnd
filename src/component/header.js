@@ -15,14 +15,11 @@ export default function Header({ onTaskAdded }) {
 
     try {
       // Send task data to the server
-      await axios.post(
-        "https://todos-backend-production-6961.up.railway.app/task",
-        {
-          task,
-          date,
-          complete,
-        }
-      );
+      await axios.post("https://todos-back-end.vercel.app/task", {
+        task,
+        date,
+        complete,
+      });
 
       // Clear input fields
       settask("");

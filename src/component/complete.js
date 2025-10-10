@@ -10,7 +10,7 @@ export default function Completes() {
   const fetchTasks = async () => {
     try {
       const { data } = await axios.get(
-        "https://todos-backend-production-6961.up.railway.app/completing"
+        "https://todos-back-end.vercel.app/completing"
       );
       setTasks(data); // Update tasks state with fetched data
     } catch (error) {
@@ -28,13 +28,10 @@ export default function Completes() {
   // Handle task completion
   const handleComplete = async (taskName) => {
     try {
-      await axios.post(
-        "https://todos-backend-production-6961.up.railway.app/complete",
-        {
-          complete: "complete",
-          task: taskName,
-        }
-      );
+      await axios.post("https://todos-back-end.vercel.app/complete", {
+        complete: "complete",
+        task: taskName,
+      });
       fetchTasks(); // Refresh tasks after completing
     } catch (error) {
       console.error("Error marking task complete:", error);
@@ -44,12 +41,9 @@ export default function Completes() {
   // Handle task deletion
   const handleDelete = async (taskDate) => {
     try {
-      await axios.post(
-        "https://todos-backend-production-6961.up.railway.app/delete",
-        {
-          date: taskDate,
-        }
-      );
+      await axios.post("https://todos-back-end.vercel.app/delete", {
+        date: taskDate,
+      });
       fetchTasks(); // Refresh tasks after deletion
     } catch (error) {
       console.error("Error deleting task:", error);

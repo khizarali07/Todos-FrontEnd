@@ -11,7 +11,7 @@ export default function Main() {
   const fetchTasks = async () => {
     try {
       const { data } = await axios.get(
-        "https://todos-backend-production-6961.up.railway.app/tasks"
+        "https://todos-back-end.vercel.app/tasks"
       );
       setTasks(data); // Store tasks in state
     } catch (error) {
@@ -27,13 +27,10 @@ export default function Main() {
   // Function to handle task completion
   const completeTask = async (task) => {
     try {
-      await axios.post(
-        "https://todos-backend-production-6961.up.railway.app/complete",
-        {
-          complete: "complete",
-          task: task.task,
-        }
-      );
+      await axios.post("https://todos-back-end.vercel.app/complete", {
+        complete: "complete",
+        task: task.task,
+      });
       // Update UI without reloading the page
       setTasks(
         tasks.map((t) =>
@@ -48,10 +45,7 @@ export default function Main() {
   // Function to handle task deletion
   const deleteTask = async (date) => {
     try {
-      await axios.post(
-        "https://todos-backend-production-6961.up.railway.app/delete",
-        { date }
-      );
+      await axios.post("https://todos-back-end.vercel.app/delete", { date });
       // Remove task from UI without reloading
       setTasks(tasks.filter((task) => task.date !== date));
     } catch (error) {
@@ -64,7 +58,7 @@ export default function Main() {
     setLoading(true);
     try {
       const { data } = await axios.get(
-        "https://todos-backend-production-6961.up.railway.app/tasks"
+        "https://todos-back-end.vercel.app/tasks"
       );
       setTasks(data);
     } catch (error) {
